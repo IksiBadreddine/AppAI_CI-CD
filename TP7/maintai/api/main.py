@@ -1,3 +1,4 @@
+
 """API MaintAI : expose le modèle de prédiction de panne.
 
 Lancement : uvicorn maintai.api.main:app --reload
@@ -87,9 +88,9 @@ def predict(reading: SensorReading) -> PredictionOut:
     result = predictor.predict(reading.model_dump())
 
     log_prediction(
+        get_settings().predictions_log,
         reading.model_dump(),
         result,
-        get_settings().predictions_log,
     )
 
     return PredictionOut(**result)
