@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maintai"
+dynamic = ["version"]
+description = "Prédiction de panne à partir de relevés de capteurs"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.4.4",
+    "pandas==3.0.2",
+    "scikit-learn==1.8.0",
+    "joblib==1.5.3",
+    "httpx==0.28.1",
+    "fastapi==0.141.1",
+    "uvicorn[standard]==0.54.0",
+    "streamlit==1.66.1",
+    "pytest==9.1.1",
+    "ruff==0.17.4",
+    "build==1.6.1",
+    "mlflow==3.18.0",
+    "dvc==3.67.1",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.115", "uvicorn[standard]>=0.30"]
+ui = ["streamlit>=1.40"]
+dev = ["pytest>=8", "ruff"]
+
+[project.scripts]
+maintai-predict = "maintai.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "maintai.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["maintai*"]
